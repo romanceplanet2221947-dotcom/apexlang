@@ -2,184 +2,83 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TIMUR.NIC — Регистратор .TMR / .APX и Хостинг (GitHub Pages)</title>
+  <title>TIMUR.NIC & CLOUD</title>
   <style>
-    body { background: #050912; color: #e2e8f0; font-family: system-ui, sans-serif; margin: 0; }
-    header { background: #0b1324; border-bottom: 1px solid #1e3a5f; padding: 14px 8%; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 20px; font-weight: 900; color: #00d4ff; }
-    .logo span { color: #ffbe0b; }
-    .btn-sm { background: #162440; border: 1px solid #1e3a5f; color: #fff; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; margin: 2px; }
-    .hero { text-align: center; padding: 40px 8% 25px; }
-    .badge { display: inline-block; background: #162440; color: #ffbe0b; border: 1px solid #ffbe0b; padding: 4px 12px; border-radius: 20px; font-size: 13px; margin-bottom: 14px; }
-    #adminPanel { display: none; max-width: 680px; margin: 0 auto 16px; background: #111c33; border: 1px solid #ffbe0b; border-radius: 10px; padding: 12px; }
-    .box { max-width: 680px; margin: 0 auto; display: flex; gap: 8px; flex-wrap: wrap; background: #0d172a; padding: 10px; border-radius: 10px; border: 2px solid #00d4ff; }
-    input[type="text"], select { background: #050912; border: 1px solid #1e3a5f; color: #fff; padding: 10px; border-radius: 6px; font-size: 15px; }
-    input[type="text"] { flex: 1; min-width: 180px; }
-    .btn-pay { background: #ff5722; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 800; cursor: pointer; }
-    .host-row { max-width: 680px; margin: 10px auto 0; background: #0d172a; border: 1px solid #1e3a5f; padding: 10px 14px; border-radius: 8px; display: flex; justify-content: space-between; }
-    .wrap { max-width: 760px; margin: 20px auto; padding: 0 16px; }
-    .card { background: #0d172a; border: 1px solid #1e3a5f; border-radius: 10px; padding: 18px; }
-    .item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #162440; gap: 8px; flex-wrap: wrap; }
-    #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; padding: 16px; }
-    .mcard { background: #0d172a; border: 2px solid #00d4ff; border-radius: 10px; width: 100%; max-width: 680px; padding: 18px; }
-    textarea { width: 100%; height: 220px; background: #04070e; color: #00ffcc; border: 1px solid #1e3a5f; border-radius: 6px; padding: 10px; font-family: monospace; margin: 10px 0; }
+    body{background:#050912;color:#e2e8f0;font-family:sans-serif;margin:0}
+    header{background:#0b1324;border-bottom:1px solid #1e3a5f;padding:12px 6%;display:flex;justify-content:space-between;align-items:center}
+    .b{background:#162440;border:1px solid #1e3a5f;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:700;margin:2px}
+    .hero{text-align:center;padding:30px 6% 20px}
+    #adm{display:none;max-width:660px;margin:0 auto 14px;background:#111c33;border:1px solid #ffbe0b;border-radius:10px;padding:12px;text-align:left}
+    .box{max-width:640px;margin:0 auto;display:flex;gap:6px;background:#0d172a;padding:8px;border-radius:8px;border:2px solid #00d4ff}
+    input,select{background:#050912;border:1px solid #1e3a5f;color:#fff;padding:9px;border-radius:6px}
+    input[type=text]{flex:1}
+    .pay{background:#ff5722;color:#fff;border:none;padding:9px 16px;border-radius:6px;font-weight:800;cursor:pointer}
+    .hr{max-width:640px;margin:8px auto 0;background:#0d172a;border:1px solid #1e3a5f;padding:8px 12px;border-radius:6px;display:flex;justify-content:space-between}
+    .wrap{max-width:700px;margin:16px auto;padding:0 12px}
+    .card{background:#0d172a;border:1px solid #1e3a5f;border-radius:8px;padding:14px}
+    .it{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #162440}
+    #mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);justify-content:center;align-items:center}
+    .mc{background:#0d172a;border:2px solid #00d4ff;border-radius:8px;width:90%;max-width:620px;padding:16px}
+    textarea{width:100%;height:200px;background:#04070e;color:#00ffcc;border:1px solid #1e3a5f;margin:8px 0;font-family:monospace}
   </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">◆ TIMUR<span>.NIC</span> & <span>HOST</span></div>
-  <button class="btn-sm" onclick="toggleAdmin()">🔒 Тумблер</button>
+  <b style="color:#00d4ff;font-size:19px">◆ TIMUR<span style="color:#ffbe0b">.NIC & CLOUD</span></b>
+  <button class="b" onclick="adm()">🔒 Тумблер и Серверы</button>
 </header>
-
 <div class="hero">
-  <div class="badge" id="banner">ТАРИФ: СТАНДАРТ (100–200 ₽)</div>
-  <h1>Домены <span style="color:#ffbe0b">.TMR / .APX</span> + Свой Хостинг</h1>
-
-  <div id="adminPanel">
-    <button class="btn-sm" onclick="setMode(0)">Обычная (100–200 ₽)</button>
-    <button class="btn-sm" onclick="setMode(1)">🔥 Скидка (60 ₽)</button>
-    <button class="btn-sm" onclick="setMode(2)">⚡ Распродажа (10 ₽)</button>
-    <button class="btn-sm" style="border-color:#00ffcc; color:#00ffcc;" onclick="setMode(3)">👑 Бесплатно для меня (0 ₽)</button>
+  <div id="bn" style="color:#ffbe0b;font-weight:700;margin-bottom:8px">ТАРИФ: СТАНДАРТ (100–200 ₽)</div>
+  <h2 style="margin:0 0 14px">Домены <span style="color:#ffbe0b">.TMR / .APX</span> + Облачный Хостинг</h2>
+  <div id="adm">
+    <div style="color:#ffbe0b;font-weight:700;margin-bottom:6px">⚙ Цены:</div>
+    <button class="b" onclick="sm(0)">100–200 ₽</button>
+    <button class="b" onclick="sm(1)">🔥 Скидка 60 ₽</button>
+    <button class="b" onclick="sm(2)">⚡ Распродажа 10 ₽</button>
+    <button class="b" style="color:#00ffcc" onclick="sm(3)">👑 VIP 0 ₽</button>
+    <div style="color:#00d4ff;font-weight:700;margin:10px 0 4px">🖥 Серверы 24/7: <span id="cst" style="color:#00ffcc">● Active</span></div>
+    <div style="display:flex;gap:6px">
+      <input type="text" id="cu" placeholder="URL сервера Render (https://...)">
+      <button class="b" onclick="sc()">Сохранить</button>
+      <button class="b" onclick="dl()">⬇ Dockerfile</button>
+    </div>
   </div>
-
   <div class="box">
-    <input type="text" id="dname" placeholder="Имя домена (например: timur)" oninput="upd()">
-    <select id="zone" onchange="upd()"><option>.tmr</option><option>.apx</option></select>
-    <button class="btn-pay" id="buyBtn" onclick="pay()">Оплатить 240 ₽</button>
+    <input type="text" id="dn" placeholder="Имя домена (timur)" oninput="up()">
+    <select id="zn" onchange="up()"><option>.tmr</option><option>.apx</option></select>
+    <button class="pay" id="bb" onclick="pay()">Оплатить 240 ₽</button>
   </div>
-
-  <div class="host-row">
-    <label><input type="checkbox" id="withHost" checked onchange="upd()"> ☁ Свой хостинг TIMUR.HOST (редактор + запуск сайта)</label>
-    <b id="hostTag" style="color:#ffbe0b">+90 ₽</b>
-  </div>
-  <div id="st" style="margin-top:12px; color:#00ffcc; font-weight:700;"></div>
+  <div class="hr"><label><input type="checkbox" id="wh" checked onchange="up()"> ☁ Хостинг TIMUR.HOST</label><b id="ht" style="color:#ffbe0b">+90 ₽</b></div>
+  <div id="st" style="margin-top:10px;color:#00ffcc;font-weight:700"></div>
 </div>
-
-<div class="wrap">
-  <div class="card">
-    <h3 style="color:#00d4ff; margin-top:0;">Мои домены и сайты на хостинге:</h3>
-    <div id="list"></div>
-  </div>
-</div>
-
-<div id="modal">
-  <div class="mcard">
-    <h3 id="mTitle" style="color:#00d4ff; margin:0;">Панель управления хостингом</h3>
-    <textarea id="editor"></textarea>
-    <button class="btn-sm" onclick="document.getElementById('modal').style.display='none'">Закрыть</button>
-    <button class="btn-pay" style="background:#00ffcc; color:#050912;" onclick="saveCode()">💾 Сохранить на хостинг</button>
-  </div>
-</div>
-
+<div class="wrap"><div class="card"><h4 style="color:#00d4ff;margin:0 0 8px">Мои домены и хостинг:</h4><div id="ls"></div></div></div>
+<div id="mod"><div class="mc"><b id="mt" style="color:#00d4ff">Редактор</b><textarea id="ed"></textarea><button class="b" onclick="mod.style.display='none'">Закрыть</button><button class="pay" style="background:#00ffcc;color:#050912" onclick="sv()">💾 Сохранить</button></div></div>
 <script>
-const PASS = "eva", LOGIN = "demo", PASS1 = "password_1", TEST = 1;
-let mode = Number(localStorage.getItem('tmr_m') || 0), curDom = "";
-
-function getDB() { return JSON.parse(localStorage.getItem('tmr_db') || '{}'); }
-function saveDB(db) { localStorage.setItem('tmr_db', JSON.stringify(db)); }
-
-function toggleAdmin() {
-  const p = document.getElementById('adminPanel');
-  if (p.style.display === 'block') return p.style.display = 'none';
-  if (prompt("Введи секретный пароль:") === PASS) p.style.display = 'block';
+const PASS="eva",LOGIN="demo",P1="password_1";let m=Number(localStorage.getItem('m')||0),cd="";
+const db=()=>JSON.parse(localStorage.getItem('db')||'{}'),sdb=x=>localStorage.setItem('db',JSON.stringify(x));
+function adm(){if(prompt("Пароль:")===PASS)document.getElementById('adm').style.display='block';}
+function sm(x){m=x;localStorage.setItem('m',x);bn.innerText=["СТАНДАРТ (100-200 ₽)","🔥 СКИДКА 60 ₽","⚡ РАСПРОДАЖА 10 ₽","👑 VIP: 0 ₽"][x];ht.innerText=x===3?"0 ₽":"+90 ₽";up();}
+function pr(){if(m===3)return 0;let l=dn.value.trim().length,d=m===2?10:m===1?60:(l>0&&l<=4?200:l>=8?100:150);return d+(wh.checked?90:0);}
+function up(){let p=pr();bb.innerText=p===0?"⚡ Создать бесплатно (0 ₽)":"Оплатить "+p+" ₽ (Robokassa)";}
+function sc(){localStorage.setItem('cu',cu.value);cst.innerHTML='<a href="'+cu.value+'" target="_blank" style="color:#00ffcc">● ONLINE 24/7</a>';}
+function dl(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['FROM ubuntu:22.04\nRUN apt-get update && apt-get install -y g++\nCOPY . /app\nWORKDIR /app\nRUN g++ -O2 cloud_server.cpp -o srv\nCMD ["./srv"]']));a.download='Dockerfile';a.click();}
+async function sha(s){let b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");}
+function mk(d,h){let x=db();if(x[d])return 0;x[d]={h,c:`<body style="background:#050912;color:#00ffcc;font-family:sans-serif;text-align:center;padding-top:80px"><h1>◆ ${d} на TIMUR.HOST!</h1></body>`};sdb(x);return 1;}
+async function pay(){
+  let r=dn.value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');if(!r)return st.innerText="Введи имя!";
+  let d=r+zn.value,h=wh.checked?1:0,p=pr();
+  if(p===0){st.innerText=mk(d,h)?"✅ "+d+" создан!":"❌ Занят!";return rn();}
+  let s=p.toFixed(2),i=Math.floor(Date.now()/1000),c=await sha(`${LOGIN}:${s}:${i}:${P1}`);
+  localStorage.setItem('o',JSON.stringify({d,h}));
+  location.href=`https://robokassa.ru{LOGIN}&OutSum=${s}&InvId=${i}&Description=${d}&SignatureValue=${c}&IsTest=1`;
 }
-
-function setMode(m) {
-  mode = m; localStorage.setItem('tmr_m', m);
-  document.getElementById('banner').innerText = ["ТАРИФ: СТАНДАРТ (100–200 ₽)", "🔥 СКИДКА: 60 ₽", "⚡ РАСПРОДАЖА: 10 ₽", "👑 VIP-РЕЖИМ СОЗДАТЕЛЯ: БЕСПЛАТНО (0 ₽)"][m];
-  document.getElementById('hostTag').innerText = m === 3 ? "0 ₽ (VIP)" : "+90 ₽";
-  upd();
-}
-
-function price() {
-  if (mode === 3) return 0;
-  const l = document.getElementById('dname').value.trim().length;
-  let d = mode === 2 ? 10 : mode === 1 ? 60 : (l > 0 && l <= 4 ? 200 : l >= 8 ? 100 : 150);
-  return d + (document.getElementById('withHost').checked ? 90 : 0);
-}
-
-function upd() {
-  const p = price();
-  document.getElementById('buyBtn').innerText = p === 0 ? "⚡ Создать бесплатно (0 ₽)" : "Оплатить " + p + " ₽ (Robokassa)";
-}
-
-async function sha256(str) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-}
-
-function createSite(dom, host) {
-  const db = getDB();
-  if (db[dom]) return false;
-  db[dom] = {
-    host: host,
-    html: `<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>${dom}</title></head><body style="background:#050912;color:#00ffcc;font-family:sans-serif;text-align:center;padding-top:90px;"><h1>◆ Сайт ${dom} работает на хостинге TIMUR.HOST!</h1><p>Нажми «☁ Хостинг» в панели, чтобы изменить код этой страницы.</p></body></html>`
-  };
-  saveDB(db);
-  return true;
-}
-
-async function pay() {
-  const raw = document.getElementById('dname').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
-  if (!raw) return document.getElementById('st').innerText = "Введи имя домена!";
-  const dom = raw + document.getElementById('zone').value;
-  const host = document.getElementById('withHost').checked ? 1 : 0;
-  const p = price();
-
-  if (p === 0) {
-    document.getElementById('st').innerText = createSite(dom, host) ? "✅ Домен " + dom + " и хостинг активированы бесплатно!" : "❌ Этот домен уже занят!";
-    return render();
-  }
-
-  const sum = p.toFixed(2), inv = Math.floor(Date.now() / 1000);
-  const crc = await sha256(`${LOGIN}:${sum}:${inv}:${PASS1}`);
-  localStorage.setItem('tmr_ord', JSON.stringify({ dom, host }));
-  location.href = `https://robokassa.ru{LOGIN}&OutSum=${sum}&InvId=${inv}&Description=${encodeURIComponent(dom)}&SignatureValue=${crc}&IsTest=${TEST}`;
-}
-
-function checkPaid() {
-  const o = localStorage.getItem('tmr_ord');
-  if (new URLSearchParams(location.search).get('paid') === '1' && o) {
-    localStorage.removeItem('tmr_ord');
-    const { dom, host } = JSON.parse(o);
-    createSite(dom, host);
-    document.getElementById('st').innerText = `✅ Оплачено! Домен ${dom} активирован!`;
-  }
-}
-
-function openEdit(d) {
-  curDom = d;
-  document.getElementById('mTitle').innerText = "Хостинг TIMUR.HOST: " + d;
-  document.getElementById('editor').value = getDB()[d].html;
-  document.getElementById('modal').style.display = 'flex';
-}
-
-function saveCode() {
-  const db = getDB();
-  db[curDom].html = document.getElementById('editor').value;
-  saveDB(db);
-  alert("Сайт сохранён на хостинг!");
-  document.getElementById('modal').style.display = 'none';
-}
-
-function openSite(d) {
-  const blob = new Blob([getDB()[d].html], { type: 'text/html;charset=utf-8' });
-  window.open(URL.createObjectURL(blob), '_blank');
-}
-
-function render() {
-  const db = getDB();
-  const keys = Object.keys(db);
-  document.getElementById('list').innerHTML = keys.map(d =>
-    `<div class="item"><b>◆ ${d}</b><div>` +
-    (db[d].host ? `<button class="btn-sm" onclick="openEdit('${d}')">☁ Хостинг</button> ` : '') +
-    `<button class="btn-sm" style="color:#00ffcc;" onclick="openSite('${d}')">Открыть сайт →</button></div></div>`
-  ).join('') || '<p style="color:#94a3b8;">Пока нет зарегистрированных доменов.</p>';
-}
-
-setMode(mode); checkPaid(); render();
+function edOpen(d){cd=d;mt.innerText="Хостинг: "+d;ed.value=db()[d].c;mod.style.display='flex';}
+function sv(){let x=db();x[cd].c=ed.value;sdb(x);mod.style.display='none';}
+function op(d){window.open(URL.createObjectURL(new Blob([db()[d].c],{type:'text/html;charset=utf-8'})),'_blank');}
+function rn(){let x=db();ls.innerHTML=Object.keys(x).map(d=>`<div class="it"><b>◆ ${d}</b><div>${x[d].h?`<button class="b" onclick="edOpen('${d}')">☁ Хостинг</button>`:''}<button class="b" style="color:#00ffcc" onclick="op('${d}')">Открыть →</button></div></div>`).join('')||"Пусто";}
+let o=localStorage.getItem('o');if(new URLSearchParams(location.search).get('paid')==='1'&&o){localStorage.removeItem('o');let j=JSON.parse(o);mk(j.d,j.h);}
+if(localStorage.getItem('cu')){cu.value=localStorage.getItem('cu');sc();}
+sm(m);rn();
 </script>
 </body>
 </html>
