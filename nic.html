@@ -1,28 +1,27 @@
-cat << 'EOF' > /mnt/c/ApexSite/nic.html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>TIMUR.NIC — Домены .TMR / .APX и Хостинг</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIMUR.NIC — Регистратор .TMR / .APX и Хостинг (GitHub Pages)</title>
   <style>
     body { background: #050912; color: #e2e8f0; font-family: system-ui, sans-serif; margin: 0; }
     header { background: #0b1324; border-bottom: 1px solid #1e3a5f; padding: 14px 8%; display: flex; justify-content: space-between; align-items: center; }
     .logo { font-size: 20px; font-weight: 900; color: #00d4ff; }
     .logo span { color: #ffbe0b; }
-    .btn-sm { background: #162440; border: 1px solid #1e3a5f; color: #fff; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .btn-sm { background: #162440; border: 1px solid #1e3a5f; color: #fff; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; margin: 2px; }
     .hero { text-align: center; padding: 40px 8% 25px; }
     .badge { display: inline-block; background: #162440; color: #ffbe0b; border: 1px solid #ffbe0b; padding: 4px 12px; border-radius: 20px; font-size: 13px; margin-bottom: 14px; }
-    #adminPanel { display: none; max-width: 640px; margin: 0 auto 16px; background: #111c33; border: 1px solid #ffbe0b; border-radius: 10px; padding: 12px; }
-    .box { max-width: 680px; margin: 0 auto; display: flex; gap: 8px; background: #0d172a; padding: 10px; border-radius: 10px; border: 2px solid #00d4ff; }
+    #adminPanel { display: none; max-width: 680px; margin: 0 auto 16px; background: #111c33; border: 1px solid #ffbe0b; border-radius: 10px; padding: 12px; }
+    .box { max-width: 680px; margin: 0 auto; display: flex; gap: 8px; flex-wrap: wrap; background: #0d172a; padding: 10px; border-radius: 10px; border: 2px solid #00d4ff; }
     input[type="text"], select { background: #050912; border: 1px solid #1e3a5f; color: #fff; padding: 10px; border-radius: 6px; font-size: 15px; }
-    input[type="text"] { flex: 1; }
+    input[type="text"] { flex: 1; min-width: 180px; }
     .btn-pay { background: #ff5722; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 800; cursor: pointer; }
     .host-row { max-width: 680px; margin: 10px auto 0; background: #0d172a; border: 1px solid #1e3a5f; padding: 10px 14px; border-radius: 8px; display: flex; justify-content: space-between; }
     .wrap { max-width: 760px; margin: 20px auto; padding: 0 16px; }
     .card { background: #0d172a; border: 1px solid #1e3a5f; border-radius: 10px; padding: 18px; }
-    .item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #162440; }
-    a { color: #00ffcc; text-decoration: none; font-weight: 700; }
-    #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; padding: 16px; }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #162440; gap: 8px; flex-wrap: wrap; }
+    #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; padding: 16px; }
     .mcard { background: #0d172a; border: 2px solid #00d4ff; border-radius: 10px; width: 100%; max-width: 680px; padding: 18px; }
     textarea { width: 100%; height: 220px; background: #04070e; color: #00ffcc; border: 1px solid #1e3a5f; border-radius: 6px; padding: 10px; font-family: monospace; margin: 10px 0; }
   </style>
@@ -30,18 +29,19 @@ cat << 'EOF' > /mnt/c/ApexSite/nic.html
 <body>
 
 <header>
-  <div class="logo">◆ TIMUR<span>.NIC</span></div>
+  <div class="logo">◆ TIMUR<span>.NIC</span> & <span>HOST</span></div>
   <button class="btn-sm" onclick="toggleAdmin()">🔒 Тумблер</button>
 </header>
 
 <div class="hero">
   <div class="badge" id="banner">ТАРИФ: СТАНДАРТ (100–200 ₽)</div>
-  <h1>Домены <span style="color:#ffbe0b">.TMR / .APX</span> + Хостинг</h1>
+  <h1>Домены <span style="color:#ffbe0b">.TMR / .APX</span> + Свой Хостинг</h1>
 
   <div id="adminPanel">
     <button class="btn-sm" onclick="setMode(0)">Обычная (100–200 ₽)</button>
     <button class="btn-sm" onclick="setMode(1)">🔥 Скидка (60 ₽)</button>
     <button class="btn-sm" onclick="setMode(2)">⚡ Распродажа (10 ₽)</button>
+    <button class="btn-sm" style="border-color:#00ffcc; color:#00ffcc;" onclick="setMode(3)">👑 Бесплатно для меня (0 ₽)</button>
   </div>
 
   <div class="box">
@@ -51,99 +51,135 @@ cat << 'EOF' > /mnt/c/ApexSite/nic.html
   </div>
 
   <div class="host-row">
-    <label><input type="checkbox" id="withHost" checked onchange="upd()"> ☁ Свой хостинг TIMUR.HOST</label>
-    <b style="color:#ffbe0b">+90 ₽</b>
+    <label><input type="checkbox" id="withHost" checked onchange="upd()"> ☁ Свой хостинг TIMUR.HOST (редактор + запуск сайта)</label>
+    <b id="hostTag" style="color:#ffbe0b">+90 ₽</b>
   </div>
   <div id="st" style="margin-top:12px; color:#00ffcc; font-weight:700;"></div>
 </div>
 
 <div class="wrap">
   <div class="card">
-    <h3 style="color:#00d4ff; margin-top:0;">Мои домены:</h3>
-    <div id="list">Загрузка...</div>
+    <h3 style="color:#00d4ff; margin-top:0;">Мои домены и сайты на хостинге:</h3>
+    <div id="list"></div>
   </div>
 </div>
 
 <div id="modal">
   <div class="mcard">
-    <h3 id="mTitle" style="color:#00d4ff; margin:0;">Редактор хостинга</h3>
+    <h3 id="mTitle" style="color:#00d4ff; margin:0;">Панель управления хостингом</h3>
     <textarea id="editor"></textarea>
     <button class="btn-sm" onclick="document.getElementById('modal').style.display='none'">Закрыть</button>
-    <button class="btn-pay" style="background:#00ffcc; color:#050912;" onclick="saveCode()">💾 Сохранить</button>
+    <button class="btn-pay" style="background:#00ffcc; color:#050912;" onclick="saveCode()">💾 Сохранить на хостинг</button>
   </div>
 </div>
 
 <script>
 const PASS = "eva", LOGIN = "demo", PASS1 = "password_1", TEST = 1;
-let mode = Number(localStorage.getItem('m') || 0), curDom = "";
+let mode = Number(localStorage.getItem('tmr_m') || 0), curDom = "";
+
+function getDB() { return JSON.parse(localStorage.getItem('tmr_db') || '{}'); }
+function saveDB(db) { localStorage.setItem('tmr_db', JSON.stringify(db)); }
 
 function toggleAdmin() {
   const p = document.getElementById('adminPanel');
   if (p.style.display === 'block') return p.style.display = 'none';
-  if (prompt("Пароль:") === PASS) p.style.display = 'block';
+  if (prompt("Введи секретный пароль:") === PASS) p.style.display = 'block';
 }
 
 function setMode(m) {
-  mode = m; localStorage.setItem('m', m);
-  document.getElementById('banner').innerText = ["ТАРИФ: СТАНДАРТ (100–200 ₽)", "🔥 СКИДКА: 60 ₽", "⚡ РАСПРОДАЖА: 10 ₽"][m];
+  mode = m; localStorage.setItem('tmr_m', m);
+  document.getElementById('banner').innerText = ["ТАРИФ: СТАНДАРТ (100–200 ₽)", "🔥 СКИДКА: 60 ₽", "⚡ РАСПРОДАЖА: 10 ₽", "👑 VIP-РЕЖИМ СОЗДАТЕЛЯ: БЕСПЛАТНО (0 ₽)"][m];
+  document.getElementById('hostTag').innerText = m === 3 ? "0 ₽ (VIP)" : "+90 ₽";
   upd();
 }
 
 function price() {
+  if (mode === 3) return 0;
   const l = document.getElementById('dname').value.trim().length;
   let d = mode === 2 ? 10 : mode === 1 ? 60 : (l > 0 && l <= 4 ? 200 : l >= 8 ? 100 : 150);
   return d + (document.getElementById('withHost').checked ? 90 : 0);
 }
 
-function upd() { document.getElementById('buyBtn').innerText = `Оплатить ${price()} ₽ (Robokassa)`; }
+function upd() {
+  const p = price();
+  document.getElementById('buyBtn').innerText = p === 0 ? "⚡ Создать бесплатно (0 ₽)" : "Оплатить " + p + " ₽ (Robokassa)";
+}
 
 async function sha256(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+function createSite(dom, host) {
+  const db = getDB();
+  if (db[dom]) return false;
+  db[dom] = {
+    host: host,
+    html: `<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>${dom}</title></head><body style="background:#050912;color:#00ffcc;font-family:sans-serif;text-align:center;padding-top:90px;"><h1>◆ Сайт ${dom} работает на хостинге TIMUR.HOST!</h1><p>Нажми «☁ Хостинг» в панели, чтобы изменить код этой страницы.</p></body></html>`
+  };
+  saveDB(db);
+  return true;
+}
+
 async function pay() {
   const raw = document.getElementById('dname').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
   if (!raw) return document.getElementById('st').innerText = "Введи имя домена!";
   const dom = raw + document.getElementById('zone').value;
-  const host = document.getElementById('withHost').checked ? "1" : "0";
-  const sum = price().toFixed(2), inv = Math.floor(Date.now() / 1000);
+  const host = document.getElementById('withHost').checked ? 1 : 0;
+  const p = price();
+
+  if (p === 0) {
+    document.getElementById('st').innerText = createSite(dom, host) ? "✅ Домен " + dom + " и хостинг активированы бесплатно!" : "❌ Этот домен уже занят!";
+    return render();
+  }
+
+  const sum = p.toFixed(2), inv = Math.floor(Date.now() / 1000);
   const crc = await sha256(`${LOGIN}:${sum}:${inv}:${PASS1}`);
-  localStorage.setItem('ord', JSON.stringify({ dom, host }));
+  localStorage.setItem('tmr_ord', JSON.stringify({ dom, host }));
   location.href = `https://robokassa.ru{LOGIN}&OutSum=${sum}&InvId=${inv}&Description=${encodeURIComponent(dom)}&SignatureValue=${crc}&IsTest=${TEST}`;
 }
 
-async function checkPaid() {
-  const o = localStorage.getItem('ord');
+function checkPaid() {
+  const o = localStorage.getItem('tmr_ord');
   if (new URLSearchParams(location.search).get('paid') === '1' && o) {
-    localStorage.removeItem('ord');
+    localStorage.removeItem('tmr_ord');
     const { dom, host } = JSON.parse(o);
-    await fetch(`/api/reg?domain=${dom}&host=${host}`);
-    document.getElementById('st').innerText = `✅ Домен ${dom} активирован!`;
+    createSite(dom, host);
+    document.getElementById('st').innerText = `✅ Оплачено! Домен ${dom} активирован!`;
   }
 }
 
-async function openEdit(d) {
-  curDom = d; document.getElementById('mTitle').innerText = "Хостинг: " + d;
-  document.getElementById('editor').value = await (await fetch('/api/getcode?domain=' + d)).text();
+function openEdit(d) {
+  curDom = d;
+  document.getElementById('mTitle').innerText = "Хостинг TIMUR.HOST: " + d;
+  document.getElementById('editor').value = getDB()[d].html;
   document.getElementById('modal').style.display = 'flex';
 }
 
-async function saveCode() {
-  await fetch('/api/save?domain=' + curDom, { method: 'POST', body: document.getElementById('editor').value });
-  alert("Сохранено!"); document.getElementById('modal').style.display = 'none';
+function saveCode() {
+  const db = getDB();
+  db[curDom].html = document.getElementById('editor').value;
+  saveDB(db);
+  alert("Сайт сохранён на хостинг!");
+  document.getElementById('modal').style.display = 'none';
 }
 
-async function load() {
-  const rows = (await (await fetch('/api/list')).text()).trim().split('\n').filter(Boolean);
-  document.getElementById('list').innerHTML = rows.map(r => {
-    const [d, h] = r.split('|');
-    return `<div class="item"><b>◆ ${d}</b><div>${h === '1' ? `<button class="btn-sm" onclick="openEdit('${d}')">☁ Хостинг</button> ` : ''}<a href="http://${d}/" target="_blank">Открыть →</a></div></div>`;
-  }).join('') || "Пока пусто";
+function openSite(d) {
+  const blob = new Blob([getDB()[d].html], { type: 'text/html;charset=utf-8' });
+  window.open(URL.createObjectURL(blob), '_blank');
 }
 
-setMode(mode); checkPaid().then(load);
+function render() {
+  const db = getDB();
+  const keys = Object.keys(db);
+  document.getElementById('list').innerHTML = keys.map(d =>
+    `<div class="item"><b>◆ ${d}</b><div>` +
+    (db[d].host ? `<button class="btn-sm" onclick="openEdit('${d}')">☁ Хостинг</button> ` : '') +
+    `<button class="btn-sm" style="color:#00ffcc;" onclick="openSite('${d}')">Открыть сайт →</button></div></div>`
+  ).join('') || '<p style="color:#94a3b8;">Пока нет зарегистрированных доменов.</p>';
+}
+
+setMode(mode); checkPaid(); render();
 </script>
 </body>
 </html>
-EOF
